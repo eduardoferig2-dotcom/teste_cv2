@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b16;--fg:#e6ebf3;--muted:#8b97ab;--grid:#0d1628;--card:#0c1424;--border:#1c2a44}
+body.light{--bg:#f3f5f9;--fg:#0d1726;--muted:#5b6678;--grid:#e3e8f0;--card:#fff;--border:#dfe5ee}
+body{margin:0;width:1280px;height:440px;overflow:hidden;color:var(--fg);font-family:'Space Grotesk',sans-serif;
+background:radial-gradient(700px 360px at 85% 30%,#3d7bfd33,transparent 70%),radial-gradient(500px 300px at 10% 110%,#a78bfa33,transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--bg);background-size:auto,auto,40px 40px,40px 40px;position:relative}
+.wrap{position:absolute;left:84px;top:64px}
+.k{font:500 18px 'JetBrains Mono',monospace;color:#3d7bfd;letter-spacing:1px}
+h1{margin:14px 0 0;font:600 128px/1 'Fraunces',serif;letter-spacing:-4px}
+h1 .ia{font:700 118px/1 'Space Grotesk',sans-serif;letter-spacing:-2px;margin-left:8px;padding:0 18px 6px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#3d7bfd,#7c3aed);display:inline-block;transform:translateY(-6px) rotate(-3deg);box-shadow:0 14px 40px #3d7bfd55}
+p{margin:26px 0 0;font-size:26px;color:var(--muted);max-width:760px}
+p b{color:var(--fg);font-weight:500}
+.chips{position:absolute;left:84px;bottom:42px;display:flex;gap:10px}
+.chip{font:500 15px 'JetBrains Mono',monospace;border:1px solid var(--border);background:var(--card);padding:7px 13px;border-radius:999px;color:var(--muted)}
+.card{position:absolute;right:70px;top:70px;width:250px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--border);box-shadow:0 24px 60px #0005;transform:rotate(4deg)}
+.card .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 24px 'Space Grotesk';color:#3d7bfd;border:2px solid #3d7bfd}
+.card h3{margin:14px 0 2px;font:600 30px 'Fraunces',serif}
+.card small{color:var(--muted);font-size:15px}
+.bar{height:9px;border-radius:9px;background:var(--border);margin-top:12px}.bar i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,#3d7bfd,#34c38f)}
+.pdf{position:absolute;right:260px;top:220px;width:150px;height:190px;border-radius:12px;background:#fff;border:1px solid #dfe5ee;box-shadow:0 20px 50px #0006;transform:rotate(-7deg);overflow:hidden}
+.pdf .side{position:absolute;left:0;top:0;bottom:0;width:48px;background:#13213f}.pdf i{position:absolute;left:60px;height:7px;border-radius:7px;background:#cbd5e1}
+.pdf b{position:absolute;right:10px;bottom:10px;font:700 13px 'JetBrains Mono';color:#be185d}
+</style></head><body>
+<div class="wrap"><div class="k">&gt; portfólio + currículo, sem código_</div>
+<h1>portifol<span class="ia">IA</span></h1>
+<p>Seu <b>site</b> e seu <b>currículo em PDF</b>, no ar de graça no GitHub Pages. Você só preenche, ou importa do LinkedIn.</p></div>
+<div class="chips"><span class="chip">PT / EN</span><span class="chip">Codespaces</span><span class="chip">LinkedIn → site</span><span class="chip">6 cores · 3 fontes</span><span class="chip">MIT</span></div>
+<div class="pdf"><div class="side"></div><i style="top:22px;width:70px"></i><i style="top:40px;width:56px"></i><i style="top:70px;width:76px"></i><i style="top:86px;width:60px"></i><i style="top:116px;width:72px"></i><i style="top:132px;width:50px"></i><b>PDF</b></div>
+<div class="card"><div class="av">BE</div><h3>Brian Exemplo</h3><small>Desenvolvedor Full Stack</small><div class="bar"><i style="width:82%"></i></div><div class="bar"><i style="width:64%"></i></div><div class="bar"><i style="width:47%"></i></div></div>
+<script>if(location.hash==='#light')document.body.classList.add('light')</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+  // Abre o painel do portifolIA no GitHub Codespaces: instala tudo e abre o painel no navegador.
+  "name": "portifolIA",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm ci",
+  "postAttachCommand": "npm run painel",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Painel", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}

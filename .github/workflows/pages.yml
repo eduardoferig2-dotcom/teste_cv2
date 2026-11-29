@@ -1,0 +1,83 @@
+# Publica o site no GitHub Pages a cada mudança na main.
+# Antes de publicar roda os testes: site quebrado não vai ao ar.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Uma cópia nova do modelo roda este workflow antes de a pessoa ligar o Pages. Em vez de falhar (e mandar
+  # e-mail de erro), confere e explica o que fazer.
+  pages-ligado:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # build_type "workflow" = Source: GitHub Actions. 404 = Pages desligado; "legacy" = Deploy from a branch.
+        # Outro erro (instabilidade da API) segue em frente: melhor tentar publicar do que pular sem avisar.
+        run: |
+          out=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>&1) || true
+          if [ "$out" = "workflow" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          elif echo "$out" | grep -q "404" || [ "$out" = "legacy" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Falta ligar o GitHub Pages::Vá em Settings → Pages e, em Source, escolha GitHub Actions. Depois clique em Publicar no painel (ou rode este workflow de novo)."
+            {
+              echo "### Falta ligar o GitHub Pages"
+              echo "Vá em **Settings → Pages** e, em *Source*, escolha **GitHub Actions** (salva sozinho)."
+              echo "Depois clique em **Publicar** no painel, ou rode este workflow de novo em **Actions → Publicar site → Run workflow**."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: pages-ligado
+    if: needs.pages-ligado.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Primeiro a conferência do conteúdo, com mensagem em português (ex.: JSON colado com erro).
+      - run: npm run validar
+      - run: npm test
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Faixa "Crie o seu" e troca de tema ao vivo: só na demo do repositório modelo, nunca nas cópias.
+          NEXT_PUBLIC_DEMO: ${{ github.repository == 'eduardoerig/portifolIA' && '1' || '' }}
+          NEXT_PUBLIC_TEMPLATE_URL: ${{ github.server_url }}/${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
