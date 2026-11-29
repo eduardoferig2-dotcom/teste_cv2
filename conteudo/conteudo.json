@@ -131,16 +131,6 @@
   ],
   "skills": [
     {
-      "id": 1,
-      "order": 0,
-      "visible": true,
-      "name": "TypeScript",
-      "nameEn": null,
-      "group": "Linguagens",
-      "groupEn": "Languages",
-      "level": null
-    },
-    {
       "id": 2,
       "order": 1,
       "visible": true,
