@@ -18,6 +18,13 @@ const LABELS: [ImportSection, string][] = [
 const SOURCE = { linkedin: "Exportação do LinkedIn", jsonresume: "JSON Resume" };
 type Ok = Extract<ImportPreview, { ok: true }>;
 
+// Seções que a exportação não trouxe ("Formação, Idiomas e Projetos"): a exportação básica do LinkedIn
+// costuma vir só com o perfil, e quem não sabe acha que a importação falhou.
+function missingText(p: Ok): string {
+  const names = LABELS.filter(([s]) => p.counts[s] === 0).map(([, label]) => label);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}` : (names[0] ?? "");
+}
+
 // Exemplos do que veio, para a pessoa reconhecer antes de importar.
 function sample(p: Ok, s: ImportSection): string {
   const d = p.data;
@@ -177,6 +184,12 @@ export default function ImportPanel({ canUndo = false }: { canUndo?: boolean }) 
               );
             })}
           </ul>
+          {preview.source === "linkedin" && missingText(preview) && (
+            <p className="text-sm">
+              <b>Não vieram neste arquivo: {missingText(preview)}.</b> No LinkedIn, peça a cópia de novo em “Quer algo em particular?” marcando esses
+              itens. Se o arquivo se chama “Basic”, o completo costuma chegar num segundo e-mail.
+            </p>
+          )}
           {preview.warnings?.length > 0 && (
             <div className="text-sm">
               <p className="font-medium">Depois de importar, ajuste no painel:</p>
