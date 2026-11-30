@@ -86,7 +86,7 @@ describe("ícone de competência: sempre existe", () => {
   });
 
   it("todas as competências do exemplo têm logo de marca", () => {
-    const content = JSON.parse(readFileSync("conteudo/conteudo.json", "utf8"));
+    const content = JSON.parse(readFileSync("tests/fixtures/conteudo-exemplo.json", "utf8"));
     for (const s of content.skills) expect(resolveSkillIcon(s.name).kind, s.name).toBe("brand");
   });
 });

@@ -39,7 +39,7 @@ describe("faixa da demo", () => {
 
 describe("primeiros passos no painel", () => {
   it("reconhece o conteúdo de exemplo pelo nome do perfil (o mesmo do conteudo.json)", () => {
-    const content = JSON.parse(readFileSync("conteudo/conteudo.json", "utf8"));
+    const content = JSON.parse(readFileSync("tests/fixtures/conteudo-exemplo.json", "utf8"));
     expect(content.profile.name).toBe(EXAMPLE_NAME);
     expect(isExampleContent(EXAMPLE_NAME)).toBe(true);
     expect(isExampleContent("Bia Teste")).toBe(false);

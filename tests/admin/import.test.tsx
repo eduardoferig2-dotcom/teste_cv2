@@ -57,6 +57,22 @@ describe("Importar", () => {
     expect(screen.getByText(/substituem o que está no painel/)).toBeTruthy();
   });
 
+  it("exportação do LinkedIn sem algumas planilhas: diz o que não veio e como pedir de novo", async () => {
+    ui();
+    choose();
+    const note = (await screen.findByText(/Não vieram neste arquivo/)).closest("p")!;
+    expect(note.textContent).toContain("Formação, Idiomas e Projetos");
+    expect(note.textContent).toMatch(/Quer algo em particular/);
+  });
+
+  it("exportação completa: sem o aviso do que faltou", async () => {
+    previewImport.mockResolvedValue({ ok: true, source: "linkedin", data, counts: { profile: 2, experiences: 1, education: 1, skills: 2, languages: 1, projects: 1 }, warnings: [] });
+    ui();
+    choose();
+    await screen.findByText(/LinkedIn/, { selector: "h2" });
+    expect(screen.queryByText(/Não vieram neste arquivo/)).toBeNull();
+  });
+
   it("importa só as seções marcadas, atualiza o painel e oferece desfazer", async () => {
     ui();
     choose();

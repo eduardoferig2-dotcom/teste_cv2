@@ -246,7 +246,7 @@ describe("JSON Resume", () => {
   });
 
   it("exporta o conteúdo do painel e volta igual", () => {
-    const content = JSON.parse(readFileSync("conteudo/conteudo.json", "utf8"));
+    const content = JSON.parse(readFileSync("tests/fixtures/conteudo-exemplo.json", "utf8"));
     const out = toJsonResume(content, "pt");
     expect(out.basics.name).toBe("Brian Exemplo");
     expect(out.work).toHaveLength(content.experiences.length);

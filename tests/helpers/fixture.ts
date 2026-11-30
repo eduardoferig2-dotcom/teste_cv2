@@ -3,8 +3,8 @@ import type { Locale } from "@/i18n/locales";
 import { toPortfolio, type PortfolioRows } from "@/lib/portfolio";
 import type { Portfolio } from "@/lib/types";
 
-// O conteúdo de exemplo (conteudo/conteudo.json) como a página o recebe, sem passar pelo arquivo temporário.
-const raw = JSON.parse(readFileSync("conteudo/conteudo.json", "utf8"));
+// O conteúdo de exemplo congelado (tests/fixtures/conteudo-exemplo.json) como a página o recebe, sem passar pelo arquivo temporário.
+const raw = JSON.parse(readFileSync("tests/fixtures/conteudo-exemplo.json", "utf8"));
 const asText = (rows: Record<string, unknown>[]) =>
   rows
     .filter((r) => r.visible !== false)
