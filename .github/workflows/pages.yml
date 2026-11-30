@@ -58,7 +58,9 @@ jobs:
       - run: npm ci
       # Primeiro a conferência do conteúdo, com mensagem em português (ex.: JSON colado com erro).
       - run: npm run validar
+      # Os testes são do código do modelo: nas cópias, quem decide se publica é só o conteúdo (validar) e o build.
       - run: npm test
+        if: github.repository == 'eduardoerig/portifolIA'
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm run build
